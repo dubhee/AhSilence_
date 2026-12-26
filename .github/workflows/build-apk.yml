@@ -17,8 +17,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
 
       # Changes apply only to this build, not to your repository.
-      - name: Fix Kotlin version clash
+      - name: Fix version clashes
         run: |
+          sed -i 's/^lifecycleRuntimeKtx = "2.11.0"/lifecycleRuntimeKtx = "2.9.4"/' gradle/libs.versions.toml
           sed -i 's/^kotlin = "2.0.21"/kotlin = "2.2.20"/' gradle/libs.versions.toml
           for f in app/build.gradle.kts ancengine/build.gradle.kts; do
             sed -i '/kotlinOptions {/,/}/d' "$f"
